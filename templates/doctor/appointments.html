@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Patient Appointments | DoctorCare{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+    <div>
+        <h2 class="page-title mb-1">Patient Appointments</h2>
+        <p class="text-muted mb-0">Review incoming consultation requests and update visit status.</p>
+    </div>
+    <a href="{% url 'doctor-dashboard' %}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+    </a>
+</div>
+
+<div class="dc-table-card">
+    <div class="table-responsive">
+        <table class="table dc-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for appointment in appointments %}
+                    <tr>
+                        <td class="fw-semibold">
+                            <i class="bi bi-person-circle text-muted me-1"></i>{{ appointment.patient.username }}
+                        </td>
+
+                        <td>{{ appointment.slot.date }}</td>
+
+                        <td class="text-nowrap">
+                            {{ appointment.slot.start_time }} - {{ appointment.slot.end_time }}
+                        </td>
+
+                        <td class="text-muted small" style="max-width: 240px;">
+                            {{ appointment.reason|default:"Not provided" }}
+                        </td>
+
+                        <td>
+                            {% if appointment.status == 'confirmed' %}
+                                <span class="badge-soft badge-soft-success">Confirmed</span>
+                            {% elif appointment.status == 'pending' %}
+                                <span class="badge-soft badge-soft-warning">Pending</span>
+                            {% elif appointment.status == 'rejected' %}
+                                <span class="badge-soft badge-soft-danger">Rejected</span>
+                            {% elif appointment.status == 'cancelled' %}
+                                <span class="badge-soft badge-soft-muted">Cancelled</span>
+                            {% else %}
+                                <span class="badge-soft badge-soft-primary">Completed</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if appointment.status == 'pending' %}
+                                <form
+                                    method="POST"
+                                    action="{% url 'doctor-update-appointment' appointment.pk %}"
+                                    class="d-flex gap-2"
+                                >
+                                    {% csrf_token %}
+
+                                    <button
+                                        name="status"
+                                        value="confirmed"
+                                        class="btn btn-sm btn-success"
+                                    >
+                                        <i class="bi bi-check-lg me-1"></i>Accept
+                                    </button>
+
+                                    <button
+                                        name="status"
+                                        value="rejected"
+                                        class="btn btn-sm btn-outline-danger"
+                                    >
+                                        <i class="bi bi-x-lg me-1"></i>Reject
+                                    </button>
+                                </form>
+                            {% elif appointment.status == 'confirmed' %}
+                                <form
+                                    method="POST"
+                                    action="{% url 'doctor-update-appointment' appointment.pk %}"
+                                >
+                                    {% csrf_token %}
+
+                                    <button
+                                        name="status"
+                                        value="completed"
+                                        class="btn btn-sm btn-primary"
+                                    >
+                                        <i class="bi bi-patch-check me-1"></i>Complete
+                                    </button>
+                                </form>
+                            {% else %}
+                                <span class="text-muted small">No action</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="bi bi-inbox fs-1 d-block mb-2 opacity-50"></i>
+                            No appointment requests found.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Specializations | DoctorCare{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+    <div>
+        <h2 class="page-title mb-1">Medical Specializations</h2>
+        <p class="text-muted mb-0">Add and manage specialties available for doctor profiles.</p>
+    </div>
+    <a href="{% url 'admin-dashboard' %}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+    </a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="dc-card p-4">
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-plus-circle text-primary me-2"></i>Add Specialization
+            </h5>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger dc-alert small">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="btn btn-primary w-100 py-2">
+                    <i class="bi bi-check-circle me-1"></i> Add Specialization
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="dc-table-card">
+            <div class="p-4 border-bottom bg-white d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0">
+                    <i class="bi bi-heart-pulse text-primary me-2"></i>All Specializations
+                </h5>
+                <span class="badge-soft badge-soft-primary">{{ specializations|length }} Total</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table dc-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for spec in specializations %}
+                            <tr>
+                                <td class="fw-semibold">
+                                    <span class="dc-spec-pill">{{ spec.name }}</span>
+                                </td>
+                                <td class="text-muted small">
+                                    {{ spec.description|default:"-" }}
+                                </td>
+                                <td>
+                                    <form method="POST" action="{% url 'admin-delete-specialization' spec.pk %}">
+                                        {% csrf_token %}
+                                        <button
+                                            type="submit"
+                                            class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Delete {{ spec.name }}?')"
+                                        >
+                                            <i class="bi bi-trash me-1"></i>Delete
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="3" class="text-center py-5 text-muted">
+                                    <i class="bi bi-heart-pulse fs-2 d-block mb-2 opacity-50"></i>
+                                    No specializations added yet.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

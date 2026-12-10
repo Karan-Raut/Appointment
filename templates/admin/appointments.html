@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Appointment Management | DoctorCare{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+    <div>
+        <h2 class="page-title mb-1">Appointment Management</h2>
+        <p class="text-muted mb-0">Complete log of patient consultations across the platform.</p>
+    </div>
+    <a href="{% url 'admin-dashboard' %}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+    </a>
+</div>
+
+<div class="dc-table-card">
+    <div class="table-responsive">
+        <table class="table dc-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td class="fw-semibold">{{ appointment.patient.username }}</td>
+                    <td>Dr. {{ appointment.slot.doctor.user.username }}</td>
+                    <td>{{ appointment.slot.date }}</td>
+                    <td class="text-nowrap">
+                        {{ appointment.slot.start_time }} - {{ appointment.slot.end_time }}
+                    </td>
+                    <td class="text-muted small" style="max-width: 240px;">
+                        {{ appointment.reason|default:"Not provided" }}
+                    </td>
+                    <td>
+                        {% if appointment.status == 'confirmed' %}
+                            <span class="badge-soft badge-soft-success">Confirmed</span>
+                        {% elif appointment.status == 'pending' %}
+                            <span class="badge-soft badge-soft-warning">Pending</span>
+                        {% elif appointment.status == 'rejected' %}
+                            <span class="badge-soft badge-soft-danger">Rejected</span>
+                        {% elif appointment.status == 'cancelled' %}
+                            <span class="badge-soft badge-soft-muted">Cancelled</span>
+                        {% else %}
+                            <span class="badge-soft badge-soft-primary">{{ appointment.status|title }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center py-5 text-muted">No appointments found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

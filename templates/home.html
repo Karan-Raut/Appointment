@@ -1,0 +1,322 @@
+{% extends 'base.html' %}
+
+{% block title %}DoctorCare | Smart Healthcare &amp; Appointments{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="dc-hero bg-primary text-white p-4 p-md-5 mb-5">
+    <div class="row align-items-center g-4 position-relative">
+        <div class="col-lg-7">
+            <span class="badge bg-white bg-opacity-25 text-white mb-3 px-3 py-2 rounded-pill">
+                <i class="bi bi-shield-check me-1"></i> Trusted Healthcare Platform
+            </span>
+            <h1 class="display-5 fw-bold mb-3">
+                Book Trusted Doctors Without the Wait
+            </h1>
+            <p class="lead fs-6 mb-4">
+                Discover verified medical specialists, inspect live available time slots, and schedule your consultation in seconds.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard-home' %}" class="btn btn-light text-primary fw-semibold px-4 py-2">
+                        <i class="bi bi-grid-1x2 me-1"></i> Go to My Dashboard
+                    </a>
+                    {% if user.role == 'patient' %}
+                        <a href="{% url 'patient-doctor-list' %}" class="btn btn-glass fw-semibold px-4 py-2">
+                            <i class="bi bi-search-heart me-1"></i> Browse Doctors
+                        </a>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'patient-register' %}" class="btn btn-light text-primary fw-semibold px-4 py-2">
+                        <i class="bi bi-calendar-plus me-1"></i> Book Appointment
+                    </a>
+                    <a href="{% url 'login' %}" class="btn btn-glass fw-semibold px-4 py-2">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+                    </a>
+                    <a href="{% url 'doctor-register' %}" class="btn btn-glass fw-semibold px-3 py-2">
+                        <i class="bi bi-hospital me-1"></i> Join as Doctor
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="dc-hero-panel p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="fw-bold">
+                        <i class="bi bi-activity me-1"></i> Platform Highlights
+                    </span>
+                    <span class="badge bg-white bg-opacity-25 text-white rounded-pill">Live</span>
+                </div>
+
+                <div class="d-grid gap-2 mb-3">
+                    <div class="dc-hero-feature d-flex align-items-center justify-content-between">
+                        <span class="small">
+                            <i class="bi bi-patch-check-fill me-2"></i>Verified Specialists
+                        </span>
+                        <strong>{% if total_doctors %}{{ total_doctors }}{% else %}Approved{% endif %}</strong>
+                    </div>
+                    <div class="dc-hero-feature d-flex align-items-center justify-content-between">
+                        <span class="small">
+                            <i class="bi bi-heart-pulse-fill me-2"></i>Medical Specialties
+                        </span>
+                        <strong>{% if total_specializations %}{{ total_specializations }}{% else %}Multi-Care{% endif %}</strong>
+                    </div>
+                    <div class="dc-hero-feature d-flex align-items-center justify-content-between">
+                        <span class="small">
+                            <i class="bi bi-calendar2-check-fill me-2"></i>Scheduled Visits
+                        </span>
+                        <strong>{% if total_appointments %}{{ total_appointments }}{% else %}24/7 Slots{% endif %}</strong>
+                    </div>
+                </div>
+
+                <div class="text-center small opacity-75">
+                    <i class="bi bi-clock-history me-1"></i> Real-time slot locking prevents double bookings
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="mb-5">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end mb-4 gap-2">
+        <div>
+            <span class="dc-spec-pill mb-2">Simple Process</span>
+            <h3 class="page-title mb-1">How DoctorCare Works</h3>
+            <p class="text-muted small mb-0">From finding a doctor to confirming your visit in three effortless steps.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="dc-card dc-card-hover dc-step-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="dc-icon-box dc-icon-primary">
+                        <i class="bi bi-search-heart"></i>
+                    </div>
+                    <span class="dc-step-num">STEP 01</span>
+                </div>
+                <h5 class="fw-bold mb-2">Find Your Specialist</h5>
+                <p class="text-muted small mb-0">
+                    Search approved doctors by name, medical specialty, years of experience, and consultation fee.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dc-card dc-card-hover dc-step-card dc-step-teal p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="dc-icon-box dc-icon-teal">
+                        <i class="bi bi-calendar2-check"></i>
+                    </div>
+                    <span class="dc-step-num">STEP 02</span>
+                </div>
+                <h5 class="fw-bold mb-2">Pick an Open Slot</h5>
+                <p class="text-muted small mb-0">
+                    Choose a date and time slot directly from your doctor's live schedule—no phone calls needed.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dc-card dc-card-hover dc-step-card dc-step-emerald p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="dc-icon-box dc-icon-emerald">
+                        <i class="bi bi-patch-check"></i>
+                    </div>
+                    <span class="dc-step-num">STEP 03</span>
+                </div>
+                <h5 class="fw-bold mb-2">Visit With Confidence</h5>
+                <p class="text-muted small mb-0">
+                    Track booking confirmation, manage upcoming visits, or cancel anytime from your dashboard.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Portals Showcase -->
+<section class="mb-5">
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="dc-card dc-portal-card p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="dc-icon-box dc-icon-primary">
+                            <i class="bi bi-person-heart"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0">For Patients</h5>
+                            <span class="text-muted small">Quick &amp; transparent consultations</span>
+                        </div>
+                    </div>
+                    <ul class="list-unstyled text-muted small d-grid gap-2 mb-4">
+                        <li><i class="bi bi-check2-circle text-primary me-2"></i>Browse verified doctors and specialties</li>
+                        <li><i class="bi bi-check2-circle text-primary me-2"></i>Book open slots with zero double-booking</li>
+                        <li><i class="bi bi-check2-circle text-primary me-2"></i>Track approval status and appointment history</li>
+                    </ul>
+                </div>
+                {% if user.is_authenticated and user.role == 'patient' %}
+                    <a href="{% url 'patient-doctor-list' %}" class="btn btn-primary">
+                        <i class="bi bi-search-heart me-1"></i> Find a Doctor
+                    </a>
+                {% elif not user.is_authenticated %}
+                    <a href="{% url 'patient-register' %}" class="btn btn-primary">
+                        <i class="bi bi-person-plus me-1"></i> Create Patient Account
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="dc-card dc-portal-card p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="dc-icon-box dc-icon-teal">
+                            <i class="bi bi-hospital"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0">For Doctors</h5>
+                            <span class="text-muted small">Streamlined schedule &amp; patient flow</span>
+                        </div>
+                    </div>
+                    <ul class="list-unstyled text-muted small d-grid gap-2 mb-4">
+                        <li><i class="bi bi-check2-circle text-success me-2"></i>Publish your profile, bio, and consultation fee</li>
+                        <li><i class="bi bi-check2-circle text-success me-2"></i>Auto-generate 15, 30, or 60 minute booking slots</li>
+                        <li><i class="bi bi-check2-circle text-success me-2"></i>Accept, reject, or complete bookings in one click</li>
+                    </ul>
+                </div>
+                {% if user.is_authenticated and user.role == 'doctor' %}
+                    <a href="{% url 'doctor-dashboard' %}" class="btn btn-success">
+                        <i class="bi bi-speedometer2 me-1"></i> Open Doctor Portal
+                    </a>
+                {% elif not user.is_authenticated %}
+                    <a href="{% url 'doctor-register' %}" class="btn btn-success">
+                        <i class="bi bi-person-badge me-1"></i> Register as Doctor
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Specializations -->
+{% if specializations %}
+<section class="mb-5">
+    <div class="dc-card p-4">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+            <div>
+                <h5 class="fw-bold mb-1">Medical Specializations</h5>
+                <p class="text-muted small mb-0">Explore care across key departments.</p>
+            </div>
+            {% if user.is_authenticated and user.role == 'patient' %}
+                <a href="{% url 'patient-doctor-list' %}" class="btn btn-sm btn-outline-primary">
+                    Explore All
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            {% for spec in specializations %}
+                <span class="dc-spec-pill px-3 py-2">
+                    <i class="bi bi-heart-pulse me-1"></i>{{ spec.name }}
+                </span>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Featured Doctors -->
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4 class="page-title mb-1">Featured Specialists</h4>
+            <p class="text-muted small mb-0">Approved doctors ready for consultations.</p>
+        </div>
+        {% if user.is_authenticated and user.role == 'patient' %}
+            <a href="{% url 'patient-doctor-list' %}" class="btn btn-sm btn-outline-primary">
+                View All Doctors
+            </a>
+        {% elif not user.is_authenticated %}
+            <a href="{% url 'login' %}" class="btn btn-sm btn-outline-primary">
+                Sign In to Book
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="row g-4">
+        {% for doctor in featured_doctors %}
+            <div class="col-md-6 col-lg-4">
+                <div class="dc-card dc-card-hover h-100 d-flex flex-column">
+                    {% if doctor.profile_image %}
+                        <img
+                            src="{{ doctor.profile_image.url }}"
+                            class="card-img-top dc-doctor-cover"
+                            alt="Dr. {{ doctor.user.username }}"
+                        >
+                    {% else %}
+                        <div class="dc-doctor-placeholder">
+                            <div class="dc-avatar-circle">
+                                {{ doctor.user.username|slice:":1"|upper }}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <div class="p-4 d-flex flex-column flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <h5 class="fw-bold mb-0">Dr. {{ doctor.user.username }}</h5>
+                            <span class="dc-spec-pill">{{ doctor.specialization.name }}</span>
+                        </div>
+
+                        <p class="text-muted small mb-3">
+                            <i class="bi bi-award me-1 text-primary"></i>{{ doctor.qualification }}
+                        </p>
+
+                        <div class="d-flex justify-content-between align-items-center bg-light rounded-3 px-3 py-2 mb-4 small mt-auto">
+                            <span>
+                                <i class="bi bi-briefcase me-1 text-muted"></i>
+                                <strong>{{ doctor.experience }}</strong> yrs exp
+                            </span>
+                            <span class="fw-bold text-primary">
+                                ₹{{ doctor.consultation_fee }}
+                            </span>
+                        </div>
+
+                        {% if user.is_authenticated and user.role == 'patient' %}
+                            <a href="{% url 'patient-doctor-detail' doctor.pk %}" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-calendar-plus me-1"></i> View &amp; Book
+                            </a>
+                        {% elif user.is_authenticated %}
+                            <a href="{% url 'dashboard-home' %}" class="btn btn-outline-secondary w-100">
+                                Open Dashboard
+                            </a>
+                        {% else %}
+                            <a href="{% url 'login' %}" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Login to Book
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="dc-card p-5 text-center text-muted">
+                    <div class="dc-icon-box dc-icon-primary mx-auto mb-3" style="width: 58px; height: 58px; font-size: 1.5rem;">
+                        <i class="bi bi-hospital"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark">Welcome to DoctorCare</h5>
+                    <p class="mb-3">Approved specialists will appear here once registered and verified by an admin.</p>
+                    {% if not user.is_authenticated %}
+                        <a href="{% url 'doctor-register' %}" class="btn btn-sm btn-primary">Register as Doctor</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

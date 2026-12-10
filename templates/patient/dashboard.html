@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block title %}Patient Dashboard | DoctorCare{% endblock %}
+
+{% block content %}
+
+<div class="dc-hero mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 position-relative">
+        <div>
+            <span class="badge bg-white bg-opacity-25 text-white mb-2 px-3 py-2 rounded-pill">
+                <i class="bi bi-person-heart me-1"></i> Patient Portal
+            </span>
+            <h2 class="h3 fw-bold mb-1">Welcome, {{ user.username }}</h2>
+            <p class="mb-0">Manage your doctor visits, schedules, and appointment updates in one place.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'patient-doctor-list' %}" class="btn btn-light text-primary fw-semibold">
+                <i class="bi bi-search-heart me-1"></i> Find a Doctor
+            </a>
+            <a href="{% url 'patient-appointment-history' %}" class="btn btn-outline-light fw-semibold">
+                <i class="bi bi-calendar2-check me-1"></i> My History
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+        <div class="dc-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <p class="text-muted small fw-semibold mb-1">Total Appointments</p>
+                <div class="dc-stat-value">{{ total_appointments }}</div>
+            </div>
+            <div class="dc-icon-box dc-icon-primary">
+                <i class="bi bi-calendar2-range"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="dc-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <p class="text-muted small fw-semibold mb-1">Pending Requests</p>
+                <div class="dc-stat-value">{{ pending_appointments }}</div>
+            </div>
+            <div class="dc-icon-box dc-icon-amber">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="dc-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <p class="text-muted small fw-semibold mb-1">Confirmed Visits</p>
+                <div class="dc-stat-value">{{ confirmed_appointments }}</div>
+            </div>
+            <div class="dc-icon-box dc-icon-emerald">
+                <i class="bi bi-check2-circle"></i>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="dc-card p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="dc-icon-box dc-icon-teal mb-3">
+                    <i class="bi bi-stethoscope"></i>
+                </div>
+                <h5 class="fw-bold">Find a Specialist</h5>
+                <p class="text-muted small mb-4">
+                    Browse verified doctors by specialty, experience, and consultation fees, then pick an open slot.
+                </p>
+            </div>
+            <a href="{% url 'patient-doctor-list' %}" class="btn btn-primary w-100">
+                <i class="bi bi-arrow-right-circle me-1"></i> Explore Doctors
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="dc-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">
+                    <i class="bi bi-clock-history text-primary me-2"></i>Recent Appointments
+                </h5>
+
+                <a href="{% url 'patient-appointment-history' %}" class="btn btn-sm btn-outline-primary">
+                    View All
+                </a>
+            </div>
+
+            {% for appointment in recent_appointments %}
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center border-bottom py-3 gap-2">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="dc-icon-box dc-icon-primary" style="width: 40px; height: 40px; font-size: 1rem;">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+                        <div>
+                            <strong class="d-block">Dr. {{ appointment.slot.doctor.user.username }}</strong>
+                            <span class="text-muted small">
+                                <i class="bi bi-calendar3 me-1"></i>{{ appointment.slot.date }}
+                                <span class="mx-1">•</span>
+                                <i class="bi bi-clock me-1"></i>{{ appointment.slot.start_time }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div>
+                        {% if appointment.status == 'confirmed' %}
+                            <span class="badge-soft badge-soft-success">{{ appointment.get_status_display }}</span>
+                        {% elif appointment.status == 'pending' %}
+                            <span class="badge-soft badge-soft-warning">{{ appointment.get_status_display }}</span>
+                        {% elif appointment.status == 'rejected' %}
+                            <span class="badge-soft badge-soft-danger">{{ appointment.get_status_display }}</span>
+                        {% elif appointment.status == 'cancelled' %}
+                            <span class="badge-soft badge-soft-muted">{{ appointment.get_status_display }}</span>
+                        {% else %}
+                            <span class="badge-soft badge-soft-primary">{{ appointment.get_status_display }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            {% empty %}
+                <div class="text-center py-5 text-muted">
+                    <i class="bi bi-calendar-x fs-1 d-block mb-2 opacity-50"></i>
+                    <p class="mb-2">You haven't booked any appointments yet.</p>
+                    <a href="{% url 'patient-doctor-list' %}" class="btn btn-sm btn-primary">Book Your First Visit</a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

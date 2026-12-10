@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | DoctorCare{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center py-4">
+    <div class="col-md-6 col-lg-5">
+
+        <div class="dc-auth-card">
+            <div class="dc-auth-header">
+                <div class="dc-brand-badge mx-auto mb-2" style="width: 48px; height: 48px; font-size: 1.4rem;">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </div>
+                <h2 class="h4 fw-bold mb-1">Welcome Back</h2>
+                <p class="small mb-0 opacity-75">Sign in to manage your DoctorCare appointments</p>
+            </div>
+
+            <div class="p-4 p-sm-5">
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger dc-alert small">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 mt-2">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+                    </button>
+                </form>
+
+                <hr class="my-4 opacity-25">
+
+                <div class="text-center small">
+                    <p class="text-muted mb-2">
+                        Don't have an account?
+                        <a href="{% url 'patient-register' %}" class="fw-semibold text-decoration-none">
+                            Register as Patient
+                        </a>
+                    </p>
+                    <p class="text-muted mb-0">
+                        Are you a healthcare specialist?
+                        <a href="{% url 'doctor-register' %}" class="fw-semibold text-decoration-none">
+                            Register as Doctor
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

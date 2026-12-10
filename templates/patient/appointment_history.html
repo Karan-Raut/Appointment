@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}My Appointments | DoctorCare{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+    <div>
+        <h2 class="page-title mb-1">My Appointments</h2>
+        <p class="text-muted mb-0">Track the status of your scheduled doctor consultations.</p>
+    </div>
+    <a href="{% url 'patient-doctor-list' %}" class="btn btn-primary btn-sm">
+        <i class="bi bi-plus-circle me-1"></i> Book New Appointment
+    </a>
+</div>
+
+<div class="dc-table-card">
+    <div class="table-responsive">
+        <table class="table dc-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Specialization</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for appointment in appointments %}
+                    <tr>
+                        <td class="fw-semibold">
+                            Dr. {{ appointment.slot.doctor.user.username }}
+                        </td>
+
+                        <td>
+                            <span class="dc-spec-pill">
+                                {{ appointment.slot.doctor.specialization.name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <i class="bi bi-calendar3 text-muted me-1"></i>{{ appointment.slot.date }}
+                        </td>
+
+                        <td>
+                            <i class="bi bi-clock text-muted me-1"></i>{{ appointment.slot.start_time }}
+                        </td>
+
+                        <td>
+                            {% if appointment.status == 'confirmed' %}
+                                <span class="badge-soft badge-soft-success">Confirmed</span>
+                            {% elif appointment.status == 'pending' %}
+                                <span class="badge-soft badge-soft-warning">Pending</span>
+                            {% elif appointment.status == 'rejected' %}
+                                <span class="badge-soft badge-soft-danger">Rejected</span>
+                            {% elif appointment.status == 'cancelled' %}
+                                <span class="badge-soft badge-soft-muted">Cancelled</span>
+                            {% else %}
+                                <span class="badge-soft badge-soft-primary">Completed</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if appointment.status == 'pending' or appointment.status == 'confirmed' %}
+                                <form
+                                    method="POST"
+                                    action="{% url 'patient-cancel-appointment' appointment.pk %}"
+                                >
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('Are you sure you want to cancel this appointment?')"
+                                    >
+                                        <i class="bi bi-x-circle me-1"></i> Cancel
+                                    </button>
+                                </form>
+                            {% else %}
+                                <span class="text-muted small">No action</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="bi bi-calendar2-x fs-1 d-block mb-2 opacity-50"></i>
+                            You haven't booked any appointments yet.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

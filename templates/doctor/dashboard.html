@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Dashboard | DoctorCare{% endblock %}
+
+{% block content %}
+
+<div class="dc-hero mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 position-relative">
+        <div>
+            <span class="badge bg-white bg-opacity-25 text-white mb-2 px-3 py-2 rounded-pill">
+                <i class="bi bi-hospital me-1"></i> Doctor Portal
+            </span>
+            <h2 class="h3 fw-bold mb-1">Welcome, Dr. {{ user.username }}</h2>
+            <p class="mb-0">Manage your profile, consultation hours, and patient appointments.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'doctor-availability' %}" class="btn btn-light text-primary fw-semibold">
+                <i class="bi bi-plus-circle me-1"></i> Add Slots
+            </a>
+            <a href="{% url 'doctor-appointment-list' %}" class="btn btn-outline-light fw-semibold">
+                <i class="bi bi-calendar2-week me-1"></i> Appointments
+            </a>
+        </div>
+    </div>
+</div>
+
+{% if not doctor %}
+    <div class="alert alert-warning dc-alert d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+        <div>
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            Your doctor profile has not been created yet. Complete it to start receiving bookings.
+        </div>
+        <a href="{% url 'doctor-profile' %}" class="btn btn-sm btn-warning fw-semibold">
+            Complete Profile
+        </a>
+    </div>
+{% elif not doctor.is_approved %}
+    <div class="alert alert-info dc-alert mb-4">
+        <i class="bi bi-hourglass-split me-2"></i>
+        Your profile is currently awaiting admin approval.
+    </div>
+{% endif %}
+
+<div class="row g-3 mb-4">
+
+    <div class="col-6 col-lg-3">
+        <div class="dc-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <p class="text-muted small fw-semibold mb-1">Total</p>
+                <div class="dc-stat-value">{{ total_appointments }}</div>
+            </div>
+            <div class="dc-icon-box dc-icon-primary">
+                <i class="bi bi-calendar2-range"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="dc-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <p class="text-muted small fw-semibold mb-1">Pending</p>
+                <div class="dc-stat-value">{{ pending_appointments }}</div>
+            </div>
+            <div class="dc-icon-box dc-icon-amber">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="dc-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <p class="text-muted small fw-semibold mb-1">Confirmed</p>
+                <div class="dc-stat-value">{{ confirmed_appointments }}</div>
+            </div>
+            <div class="dc-icon-box dc-icon-emerald">
+                <i class="bi bi-check2-circle"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="dc-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <p class="text-muted small fw-semibold mb-1">Completed</p>
+                <div class="dc-stat-value">{{ completed_appointments }}</div>
+            </div>
+            <div class="dc-icon-box dc-icon-teal">
+                <i class="bi bi-patch-check"></i>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+        <div class="card dashboard-card p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="dc-icon-box dc-icon-primary mb-3">
+                    <i class="bi bi-person-badge"></i>
+                </div>
+                <h5 class="fw-bold">My Profile</h5>
+                <p class="text-muted small mb-4">
+                    Update your qualification, consultation fee, bio, and profile photo.
+                </p>
+            </div>
+            <a href="{% url 'doctor-profile' %}" class="btn btn-primary w-100">
+                Manage Profile
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card dashboard-card p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="dc-icon-box dc-icon-emerald mb-3">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+                <h5 class="fw-bold">Availability</h5>
+                <p class="text-muted small mb-4">
+                    Add working hours and automatically generate patient booking slots.
+                </p>
+            </div>
+            <a href="{% url 'doctor-availability' %}" class="btn btn-success w-100">
+                Manage Availability
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card dashboard-card p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="dc-icon-box dc-icon-indigo mb-3">
+                    <i class="bi bi-calendar2-check"></i>
+                </div>
+                <h5 class="fw-bold">Appointments</h5>
+                <p class="text-muted small mb-4">
+                    Review patient requests, accept or reject visits, and mark completed.
+                </p>
+            </div>
+            <a href="{% url 'doctor-appointment-list' %}" class="btn btn-dark w-100">
+                View Appointments
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<div class="dc-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">
+            <i class="bi bi-activity text-primary me-2"></i>Recent Appointments
+        </h5>
+        <a href="{% url 'doctor-appointment-list' %}" class="btn btn-sm btn-outline-primary">
+            View All
+        </a>
+    </div>
+
+    {% for appointment in recent_appointments %}
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center border-bottom py-3 gap-2">
+            <div>
+                <strong class="d-block">{{ appointment.patient.username }}</strong>
+                <span class="text-muted small">
+                    <i class="bi bi-calendar3 me-1"></i>{{ appointment.slot.date }}
+                    <span class="mx-1">•</span>
+                    <i class="bi bi-clock me-1"></i>{{ appointment.slot.start_time }}
+                </span>
+            </div>
+
+            <div>
+                {% if appointment.status == 'confirmed' %}
+                    <span class="badge-soft badge-soft-success">{{ appointment.get_status_display }}</span>
+                {% elif appointment.status == 'pending' %}
+                    <span class="badge-soft badge-soft-warning">{{ appointment.get_status_display }}</span>
+                {% elif appointment.status == 'rejected' %}
+                    <span class="badge-soft badge-soft-danger">{{ appointment.get_status_display }}</span>
+                {% elif appointment.status == 'cancelled' %}
+                    <span class="badge-soft badge-soft-muted">{{ appointment.get_status_display }}</span>
+                {% else %}
+                    <span class="badge-soft badge-soft-primary">{{ appointment.get_status_display }}</span>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <div class="text-center py-4 text-muted">
+            <i class="bi bi-calendar-x fs-2 d-block mb-2 opacity-50"></i>
+            No appointments yet.
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

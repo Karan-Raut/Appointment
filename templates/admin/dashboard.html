@@ -1,0 +1,252 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard | DoctorCare{% endblock %}
+
+{% block content %}
+
+<div class="dc-hero mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 position-relative">
+        <div>
+            <span class="badge bg-white bg-opacity-25 text-white mb-2 px-3 py-2 rounded-pill">
+                <i class="bi bi-speedometer2 me-1"></i> Admin Control Center
+            </span>
+            <h2 class="h3 fw-bold mb-1">Admin Dashboard</h2>
+            <p class="mb-0">System overview, doctor approvals, user accounts, and appointment activity.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'admin-doctor-list' %}" class="btn btn-light text-primary fw-semibold">
+                <i class="bi bi-person-check me-1"></i> Manage Doctors
+            </a>
+            <a href="/admin/" class="btn btn-outline-light fw-semibold">
+                <i class="bi bi-sliders me-1"></i> Django Admin
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-6 col-lg-3">
+        <div class="dc-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <p class="text-muted small fw-semibold mb-1">Total Users</p>
+                <div class="dc-stat-value">{{ total_users }}</div>
+            </div>
+            <div class="dc-icon-box dc-icon-primary">
+                <i class="bi bi-people"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="dc-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <p class="text-muted small fw-semibold mb-1">Total Patients</p>
+                <div class="dc-stat-value">{{ total_patients }}</div>
+            </div>
+            <div class="dc-icon-box dc-icon-teal">
+                <i class="bi bi-person-heart"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="dc-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <p class="text-muted small fw-semibold mb-1">Total Doctors</p>
+                <div class="dc-stat-value">{{ total_doctors }}</div>
+            </div>
+            <div class="dc-icon-box dc-icon-indigo">
+                <i class="bi bi-hospital"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="dc-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <p class="text-muted small fw-semibold mb-1">Pending Doctors</p>
+                <div class="dc-stat-value">{{ pending_doctors }}</div>
+            </div>
+            <div class="dc-icon-box dc-icon-amber">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="dc-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <p class="text-muted small fw-semibold mb-1">Approved Doctors</p>
+                <div class="dc-stat-value">{{ approved_doctors }}</div>
+            </div>
+            <div class="dc-icon-box dc-icon-emerald">
+                <i class="bi bi-patch-check"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="dc-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <p class="text-muted small fw-semibold mb-1">Total Appointments</p>
+                <div class="dc-stat-value">{{ total_appointments }}</div>
+            </div>
+            <div class="dc-icon-box dc-icon-primary">
+                <i class="bi bi-calendar2-range"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="dc-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <p class="text-muted small fw-semibold mb-1">Pending Bookings</p>
+                <div class="dc-stat-value">{{ pending_appointments }}</div>
+            </div>
+            <div class="dc-icon-box dc-icon-rose">
+                <i class="bi bi-clock-history"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="dc-stat-card d-flex align-items-center justify-content-between">
+            <div>
+                <p class="text-muted small fw-semibold mb-1">Confirmed Bookings</p>
+                <div class="dc-stat-value">{{ confirmed_appointments }}</div>
+            </div>
+            <div class="dc-icon-box dc-icon-emerald">
+                <i class="bi bi-check2-circle"></i>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="dc-card p-4 mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <h5 class="fw-bold mb-1">Quick Management</h5>
+            <p class="text-muted small mb-0">Jump straight into doctor approvals, user directory, or appointment logs.</p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'admin-doctor-list' %}" class="btn btn-primary">
+                <i class="bi bi-person-check me-1"></i> Manage Doctors
+            </a>
+
+            <a href="{% url 'admin-user-list' %}" class="btn btn-success">
+                <i class="bi bi-people me-1"></i> Manage Users
+            </a>
+
+            <a href="{% url 'admin-appointment-list' %}" class="btn btn-outline-primary">
+                <i class="bi bi-journal-medical me-1"></i> Manage Appointments
+            </a>
+
+            <a href="{% url 'admin-specialization-list' %}" class="btn btn-outline-success">
+                <i class="bi bi-heart-pulse me-1"></i> Specializations
+            </a>
+
+            <a href="/admin/" class="btn btn-dark">
+                <i class="bi bi-gear me-1"></i> Django Admin
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="dc-table-card h-100">
+            <div class="p-4 border-bottom bg-white d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0">Recent Doctor Registrations</h5>
+                <a href="{% url 'admin-doctor-list' %}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table dc-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Specialization</th>
+                            <th>Experience</th>
+                            <th>Approval</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for doctor in recent_doctors %}
+                        <tr>
+                            <td class="fw-semibold">{{ doctor.user.username }}</td>
+                            <td><span class="dc-spec-pill">{{ doctor.specialization.name }}</span></td>
+                            <td>{{ doctor.experience }} yrs</td>
+                            <td>
+                                {% if doctor.is_approved %}
+                                    <span class="badge-soft badge-soft-success">Approved</span>
+                                {% else %}
+                                    <span class="badge-soft badge-soft-warning">Pending</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted">No doctors registered yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="dc-table-card h-100">
+            <div class="p-4 border-bottom bg-white d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0">Recent Appointments</h5>
+                <a href="{% url 'admin-appointment-list' %}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table dc-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for appointment in recent_appointments %}
+                        <tr>
+                            <td class="fw-semibold">{{ appointment.patient.username }}</td>
+                            <td>Dr. {{ appointment.slot.doctor.user.username }}</td>
+                            <td>{{ appointment.slot.date }}</td>
+                            <td>
+                                {% if appointment.status == 'confirmed' %}
+                                    <span class="badge-soft badge-soft-success">Confirmed</span>
+                                {% elif appointment.status == 'pending' %}
+                                    <span class="badge-soft badge-soft-warning">Pending</span>
+                                {% elif appointment.status == 'rejected' %}
+                                    <span class="badge-soft badge-soft-danger">Rejected</span>
+                                {% elif appointment.status == 'cancelled' %}
+                                    <span class="badge-soft badge-soft-muted">Cancelled</span>
+                                {% else %}
+                                    <span class="badge-soft badge-soft-primary">{{ appointment.status|title }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted">No appointments yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

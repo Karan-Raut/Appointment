@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Availability | DoctorCare{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+    <div>
+        <h2 class="page-title mb-1">Manage Availability</h2>
+        <p class="text-muted mb-0">Set your working hours and automatically generate bookable slots.</p>
+    </div>
+    <a href="{% url 'doctor-dashboard' %}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+    </a>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-lg-5">
+        <div class="dc-card p-4">
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-plus-circle text-success me-2"></i>Add Working Hours
+            </h5>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger dc-alert small">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="btn btn-success w-100 py-2 mt-1">
+                    <i class="bi bi-calendar-plus me-1"></i> Generate Time Slots
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="dc-table-card">
+            <div class="p-4 border-bottom bg-white">
+                <h5 class="fw-bold mb-0">
+                    <i class="bi bi-calendar2-week text-primary me-2"></i>My Availability
+                </h5>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table dc-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Start</th>
+                            <th>End</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in availabilities %}
+                            <tr>
+                                <td class="fw-semibold">
+                                    <i class="bi bi-calendar3 text-muted me-1"></i>{{ item.date }}
+                                </td>
+                                <td>{{ item.start_time }}</td>
+                                <td>{{ item.end_time }}</td>
+                                <td>
+                                    <span class="badge-soft badge-soft-primary">{{ item.slot_duration }} min</span>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center py-5 text-muted">
+                                    <i class="bi bi-clock fs-2 d-block mb-2 opacity-50"></i>
+                                    No availability added yet.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
